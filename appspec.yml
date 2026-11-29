@@ -1,0 +1,12 @@
+version: 0.0
+os: linux
+
+files: 
+  - source: / 
+    destination: tomcat/webapps/
+
+permissions: 
+  - object: / 
+    pattern: "**" 
+    owner: tomcat 
+    group: tomcat

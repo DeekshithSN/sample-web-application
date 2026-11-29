@@ -1,0 +1,16 @@
+version: 0.1
+phases:
+  build:
+    commands:
+    - |-
+        apt-get update
+        apt-get -y install wget
+        apt-get -y install default-jdk
+        wget https://github.com/zaproxy/zaproxy/releases/download/v2.11.1/ZAP_2.11.1_Linux.tar.gz
+        mkdir zap
+        tar -xvf ZAP_2.11.1_Linux.tar.gz
+        cd ZAP_2.11.1
+        ./zap.sh -cmd -quickurl http://ec2-3-91-180-46.compute-1.amazonaws.com:8090/WebApp/ -quickprogress -quickout ../zap_report.html 
+artifacts:
+  files:
+    - zap_report.html
